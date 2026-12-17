@@ -3,23 +3,40 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Bidang;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // Membuat akun Admin
+        User::firstOrCreate(
+            ['email' => 'admin@karirkampus.test'],
+            [
+                'name' => 'Admin KarirKampus',
+                'password' => Hash::make('Admin12345!'),
+                'role' => 'admin',
+            ]
+        );
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        // Membuat kategori bidang pekerjaan
+        $bidangs = [
+            'Teknologi Informasi',
+            'Administrasi',
+            'Marketing',
+            'Keuangan',
+            'Desain Grafis',
+            'Human Resources',
+            'Teknik Industri',
+            'Pendidikan',
+        ];
+
+        foreach ($bidangs as $nama) {
+            Bidang::firstOrCreate([
+                'nama_bidang' => $nama,
+            ]);
+        }
     }
 }
